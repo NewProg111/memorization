@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memorization Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500&family=Amiri+Quran&family=Fraunces:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf4ea;--card:rgba(255,253,248,.86);--pri:#6b1220;--wc:radial-gradient(ellipse at 8% 4%,rgba(212,176,106,.28),transparent 42%),radial-gradient(ellipse at 95% 42%,rgba(190,170,140,.28),transparent 46%),radial-gradient(ellipse at 15% 88%,rgba(185,165,135,.35),transparent 52%),#faf6ee;--ink:#2b1a1a;--mute:#7a6560;--red:#6b1220;--red2:#9b1b30;--gold:#b88a3e;--line:#ead9c0;--sh:0 6px 22px rgba(107,18,32,.10);--bbg:rgba(255,243,220,.82);--bbd:#b88a3e;--bfg:#6b1220}
+:root[data-th=mint]{--bg:#06202a;--card:#0c2f35;--bbg:linear-gradient(180deg,#15494f,#0f373d);--bbd:#2a8f8a;--bfg:#e8fffb;--wc:radial-gradient(ellipse 90% 38% at 50% 0%,rgba(51,215,190,.40),rgba(51,215,190,0) 72%),linear-gradient(180deg,#167a74 0%,#0f5a5c 52%,#06202a 100%);--ink:#e8fffb;--mute:#9fd9d0;--red:#33d7be;--red2:#33d7be;--gold:#2a8f8a;--line:#1c5a60;--sh:0 6px 22px rgba(51,215,190,.25);--pg:linear-gradient(180deg,#5fe8d2,#1fb8a2);--pt:#04221e;--psh:rgba(51,215,190,.45)}
+:root[data-th=midnight]{--bg:#06141a;--card:#12313b;--bbg:linear-gradient(180deg,#24505c,#173a45);--bbd:#2f6674;--bfg:#e6f6f8;--wc:radial-gradient(ellipse 90% 38% at 50% 0%,rgba(111,224,234,.40),rgba(111,224,234,0) 72%),linear-gradient(180deg,#0c222b,#06141a);--ink:#e6f6f8;--mute:#9cc3ca;--red:#6fe0ea;--red2:#6fe0ea;--gold:#2f6674;--line:#24505c;--sh:0 6px 22px rgba(23,160,176,.25);--pg:linear-gradient(180deg,#34cbd8,#17a0b0);--pt:#04222a;--psh:rgba(23,160,176,.45)}
+:root[data-th=violet]{--bg:#1a1440;--card:#241c44;--bbg:linear-gradient(180deg,#3a2f6b,#2a2150);--bbd:#4a3d86;--bfg:#ece8ff;--wc:radial-gradient(ellipse 90% 38% at 50% 0%,rgba(185,167,255,.40),rgba(185,167,255,0) 72%),linear-gradient(180deg,#4a3d96,#2a2060);--ink:#ece8ff;--mute:#b3a9e0;--red:#b9a7ff;--red2:#b9a7ff;--gold:#4a3d86;--line:#3a2f6b;--sh:0 6px 22px rgba(124,92,224,.25);--pg:linear-gradient(180deg,#a78bfa,#7c5ce0);--pt:#120a30;--psh:rgba(124,92,224,.45)}
+:root[data-th=rose]{--bg:#3a1228;--card:#3a1a2e;--bbg:linear-gradient(180deg,#5a2a47,#43203a);--bbd:#7a3a5e;--bfg:#ffe9f3;--wc:radial-gradient(ellipse 90% 38% at 50% 0%,rgba(255,154,198,.40),rgba(255,154,198,0) 72%),linear-gradient(180deg,#9a3f6e,#5e2144);--ink:#ffe9f3;--mute:#d9a9c2;--red:#ff9ac6;--red2:#ff9ac6;--gold:#7a3a5e;--line:#5a2a47;--sh:0 6px 22px rgba(224,81,141,.25);--pg:linear-gradient(180deg,#ff7eb3,#e0518d);--pt:#2b0615;--psh:rgba(224,81,141,.45)}
+:root[data-th=lightteal]{--bg:#17697b;--card:#ffffff;--bbg:linear-gradient(180deg,#ffffff,#dff3f6);--bbd:#7cc5cf;--bfg:#12303a;--wc:linear-gradient(180deg,#2a8da1,#17697b);--ink:#12303a;--mute:#4b6b72;--red:#0a6b7a;--red2:#0a6b7a;--gold:#7cc5cf;--line:#d3eaed;--sh:0 6px 22px rgba(10,95,110,.25);--pg:linear-gradient(180deg,#1597a8,#0a6b7a);--pt:#ffffff;--psh:rgba(10,95,110,.45)}
+:root[data-th=nviolet]{--bg:#0a0620;--card:#1a0f3a;--bbg:linear-gradient(180deg,#2e1c63,#21144a);--bbd:#8a5cff;--bfg:#f1eaff;--wc:radial-gradient(ellipse 90% 38% at 50% 0%,rgba(201,163,255,.40),rgba(201,163,255,0) 72%),linear-gradient(180deg,#9266e0 0%,#40268a 55%,#0a0620 100%);--ink:#f1eaff;--mute:#bfa8f0;--red:#c9a3ff;--red2:#c9a3ff;--gold:#8a5cff;--line:#2e1c63;--sh:0 6px 22px rgba(150,90,255,.25);--pg:linear-gradient(180deg,#c084ff,#7a4dff);--pt:#14052e;--psh:rgba(150,90,255,.45)}
+:root[data-th=ncyan]{--bg:#03101f;--card:#06222f;--bbg:linear-gradient(180deg,#0d3a4d,#082a3a);--bbd:#1a8fb0;--bfg:#e8fbff;--wc:radial-gradient(ellipse 90% 38% at 50% 0%,rgba(47,240,255,.40),rgba(47,240,255,0) 72%),linear-gradient(180deg,#1aa9c4 0%,#0a5f80 55%,#03101f 100%);--ink:#e8fbff;--mute:#8fd6e8;--red:#2ff0ff;--red2:#2ff0ff;--gold:#1a8fb0;--line:#0d3a4d;--sh:0 6px 22px rgba(0,200,255,.25);--pg:linear-gradient(180deg,#2ff0ff,#00a8e8);--pt:#001a24;--psh:rgba(0,200,255,.45)}
+:root[data-th=npink]{--bg:#14061a;--card:#2a0d26;--bbg:linear-gradient(180deg,#4a1a40,#361231);--bbd:#e0409a;--bfg:#ffeaf6;--wc:radial-gradient(ellipse 90% 38% at 50% 0%,rgba(255,122,200,.40),rgba(255,122,200,0) 72%),linear-gradient(180deg,#d9468f 0%,#7a1c5e 55%,#14061a 100%);--ink:#ffeaf6;--mute:#e8a8d0;--red:#ff7ac8;--red2:#ff7ac8;--gold:#e0409a;--line:#4a1a40;--sh:0 6px 22px rgba(255,70,170,.25);--pg:linear-gradient(180deg,#ff6ec0,#e0309a);--pt:#2a0620;--psh:rgba(255,70,170,.45)}
+:root[data-th=nblue]{--bg:#040a1e;--card:#0b1a4a;--bbg:linear-gradient(180deg,#16307a,#0f2259);--bbd:#3d6bff;--bfg:#eaf1ff;--wc:radial-gradient(ellipse 90% 38% at 50% 0%,rgba(106,168,255,.40),rgba(106,168,255,0) 72%),linear-gradient(180deg,#3f72d9 0%,#183489 55%,#040a1e 100%);--ink:#eaf1ff;--mute:#9db8f0;--red:#6aa8ff;--red2:#6aa8ff;--gold:#3d6bff;--line:#16307a;--sh:0 6px 22px rgba(60,110,255,.25);--pg:linear-gradient(180deg,#4d9bff,#2f5fff);--pt:#04112e;--psh:rgba(60,110,255,.45)}
+:root[data-th=ncoral]{--bg:#16060a;--card:#2a0f12;--bbg:linear-gradient(180deg,#4a1c1c,#361415);--bbd:#d9583e;--bfg:#fff0ea;--wc:radial-gradient(ellipse 90% 38% at 50% 0%,rgba(255,154,122,.40),rgba(255,154,122,0) 72%),linear-gradient(180deg,#e0644a 0%,#8a2a2e 55%,#16060a 100%);--ink:#fff0ea;--mute:#e8b5a5;--red:#ff9a7a;--red2:#ff9a7a;--gold:#d9583e;--line:#4a1c1c;--sh:0 6px 22px rgba(255,110,70,.25);--pg:linear-gradient(180deg,#ff8a66,#e0502f);--pt:#2a0a04;--psh:rgba(255,110,70,.45)}
+*{box-sizing:border-box}html{background:var(--bg)}body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wc)}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font:600 28px Fraunces,Georgia,serif;color:var(--red);margin:6px 0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:20px;box-shadow:var(--sh);padding:18px;margin:14px 0;backdrop-filter:blur(6px)}.page{outline:1px solid var(--gold);outline-offset:-7px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+select{min-width:0;text-overflow:ellipsis;font-size:15px}#surBox .row>div{min-width:0;flex:1 1 0}#diff{display:grid;grid-template-columns:repeat(4,1fr)}#diff button{min-width:0;padding:10px 2px;font-size:14px}
+select,button{font:inherit;border-radius:12px;border:1.5px solid var(--bbd);padding:11px 12px;width:100%}select{background:var(--card);color:var(--ink)}button{background:var(--bbg);color:var(--bfg);font-weight:600}button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{cursor:pointer;transition:.2s;width:auto}button:active{transform:scale(.97)}
+.pri{background:var(--pg);color:var(--pt);border:0;border-radius:999px;font-weight:600;width:100%;padding:14px;margin-top:16px;box-shadow:0 4px 12px var(--psh)}
+.pri:hover{filter:brightness(1.12)}.fav-on .st{color:#e8a200;text-shadow:0 0 1px rgba(0,0,0,.35)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;padding:10px 6px}.seg .on{background:var(--pg);color:var(--pt);border-color:var(--red)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.ayah{font:400 calc(clamp(32px,9vw,46px)*var(--tz,1))/2.7 "Scheherazade New","Amiri Quran","Traditional Arabic",serif;direction:rtl;text-align:center;word-spacing:.18em;margin:8px 0}.end{font-size:.7em;color:var(--gold);margin-right:.2em}
+.ref{text-align:center;color:var(--mute);font-size:14px}.ref b{color:var(--red);font-size:17px}
+.hid{display:none}.err{color:#b3261e;background:#fdecea;border-radius:12px;padding:10px;margin:10px 0}
+.load{text-align:center;color:var(--mute);padding:14px}
+input[type=range]{width:100%;accent-color:var(--red)}
+.top2{justify-content:space-between}.vbar{display:flex;justify-content:flex-end}.vbar button{padding:7px 12px;font-size:14px}.top2>*{flex:none}
+#back,#back1,#back3,#back4,#back5{width:42px;height:42px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.tjw{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:6;text-align:center;margin:10px 0 0}
+.tjb{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--card);box-shadow:var(--sh)}
+.tjp{margin:8px auto 0;max-width:460px;text-align:left;background:var(--card);border:1.5px solid var(--bbd);border-radius:16px;padding:8px;box-shadow:var(--sh)}
+.tjg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.tjp .tjr{display:flex;align-items:center;width:100%;background:color-mix(in srgb,currentColor 12%,transparent);border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:10px;padding:9px 8px;text-align:left;font-size:14px;font-weight:700;line-height:1.25}.tjp .tjr.sel{background:color-mix(in srgb,currentColor 26%,transparent);border-color:currentColor}.tjp .tjr.h{color:#8a8a8a}
+.tjr i{flex:none;display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:currentColor}
+.wq{font-family:"Amiri Quran","Scheherazade New",serif}
+.rcr{position:relative;display:flex;align-items:center;gap:10px}.ric{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--bbd);background:var(--bbg);color:var(--bfg);display:flex;align-items:center;justify-content:center}.rnm{flex:1;min-width:0;line-height:1.25}.rnm small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.rnm b{font-size:16px}#rec{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0}
+.skw{margin-top:12px}.skw input{display:block;margin:0;accent-color:var(--gold)}.tms{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mute);margin-top:2px}.ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:8px}#rp{width:38px;height:38px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}#pp{width:50px;height:50px;padding:0;border-radius:50%;border:0;background:var(--pg);color:var(--pt);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px var(--psh)}
+.tjd{margin-top:8px;padding:10px 8px 4px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45;color:var(--mute)}.tjd b{color:var(--ink)}
+.h{color:#b0b0b0}.s{color:#787878}.l{color:#8e2b4c}.n{color:#1f5fd8}.p{color:#4aa3f0}.m{color:#d62828}.o{color:#e8590c}.q{color:#e0457b}.f{color:#6a3fd0}.c{color:#b02fc4}.w{color:#2b9348}.i{color:#0aa5c0}.a{color:#6a9a0b}.u{color:#0a9a7a}.g{color:#c99700}.d{color:#9a5b2e}.b{color:#5b7083}.t{color:#3d3b99}
+:root[data-t=dark] .h{color:#7e7e7e}:root[data-t=dark] .s{color:#aaaaaa}:root[data-t=dark] .l{color:#e0708f}:root[data-t=dark] .n{color:#7d93ff}:root[data-t=dark] .p{color:#6fb4ff}:root[data-t=dark] .m{color:#ff5c5c}:root[data-t=dark] .o{color:#ff9f45}:root[data-t=dark] .q{color:#ff7fae}:root[data-t=dark] .f{color:#a98bff}:root[data-t=dark] .c{color:#e07cf0}:root[data-t=dark] .w{color:#5fd17a}:root[data-t=dark] .i{color:#4fd8f0}:root[data-t=dark] .a{color:#a4d63f}:root[data-t=dark] .u{color:#3ad6b0}:root[data-t=dark] .g{color:#f2c230}:root[data-t=dark] .d{color:#d29a6a}:root[data-t=dark] .b{color:#94aab9}:root[data-t=dark] .t{color:#9a98ff}
+.hd0{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.hd0 h1{font:600 24px Fraunces,Georgia,serif;color:#fff;margin:6px 0 0;text-shadow:0 1px 3px rgba(0,0,0,.35)}#pal{flex:none;width:42px;height:42px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}.lastp{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:var(--card);color:var(--ink);font-size:12.5px}
+.lb0{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.big{font-size:22px;font-weight:700;margin-top:2px}
+.lnk{display:block;margin:8px auto 0;border:0;background:none;color:var(--red);font-weight:600;padding:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.mini{position:relative;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:14px;box-shadow:var(--sh)}
+.num{font-size:30px;font-weight:700;color:var(--red);line-height:1.1}.tt{font-size:15px;font-weight:700}.ss{font-size:12px;color:var(--mute)}
+.pill{font-size:11px;font-weight:700;color:var(--red);background:var(--bbg);border:1px solid var(--bbd);border-radius:999px;padding:3px 9px;white-space:nowrap}.mini .pill{position:absolute;top:10px;right:10px}
+.read{display:flex;align-items:center;gap:12px;border-style:dashed}.read .ico{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--bbd);background:var(--bbg);color:var(--red);display:flex;align-items:center;justify-content:center}.read .pill{margin-left:auto}
+.rw{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.rw:first-child{border-top:0}.rw span:last-child{font-weight:600}
+.k-Knew{color:#6fd08c}.k-Struggled{color:#ff8a80}.k-Review{color:#ffd166}:root[data-t=light] .k-Knew{color:#2b7a43}:root[data-t=light] .k-Struggled{color:#b3261e}:root[data-t=light] .k-Review{color:#8a6100}
+:root[data-tj=off] .ayah :is(.h,.s,.l,.n,.p,.m,.o,.q,.f,.c,.w,.i,.a,.u,.g,.d,.b,.t){color:inherit!important}:root[data-tj=off] .tjg,:root[data-tj=off] .tjd{display:none}
+.lb2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:12px 0 8px}.lb2:first-of-type{margin-top:0}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.th{display:flex;flex-direction:column;gap:5px;padding:6px;border-radius:12px;min-width:0;text-align:left}.th.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.th .sp{position:relative;display:block;height:42px;border-radius:8px}.th .cd{position:absolute;display:block;left:6px;top:6px;right:24px;bottom:6px;border-radius:6px}.th .dt{position:absolute;display:block;right:6px;top:6px;width:14px;height:14px;border-radius:50%}
+.th .nm{font-size:12.5px;white-space:nowrap}.th em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--red);margin-top:-3px}
+.rw3{display:flex;align-items:center;justify-content:space-between;gap:12px}.swt{flex:none;width:52px;height:30px;padding:0;border-radius:999px;position:relative;background:var(--pg);border:1.5px solid var(--red)}.swt i{position:absolute;top:50%;transform:translateY(-50%);right:3px;width:22px;height:22px;border-radius:50%;background:#fff}.swt[aria-checked=false]{background:var(--bbg)}.swt[aria-checked=false] i{right:auto;left:3px}
+.pressing{transform:scale(.96);animation:ring .32s ease-out}@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 65%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+section:not(.hid){animation:fin .28s ease-out}@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section:not(.hid){animation:none}.pressing{animation:none}}
+.chips{display:flex;justify-content:center;gap:8px;margin-top:12px}.chip{padding:7px 14px;border-radius:999px;font-size:13px}
+button.mini{text-align:left;width:auto;font-weight:400}.mini .num,.mini .tt{color:var(--ink)}.mini .num{color:var(--red)}
+.seg.tabs button{font-size:13px;padding:10px 4px}
+.row2{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.row2:first-child{border-top:0}.row2 .tx{flex:1;min-width:0;display:flex;flex-direction:column}.row2 .tx b{font-size:14px}
+.ar2{font:400 20px/1.7 "Scheherazade New",serif;direction:rtl;text-align:left;color:var(--ink);min-height:34px}
+.ch{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.rp2{flex:none;width:36px;height:36px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero5{text-align:center;padding:28px 16px}.ttl5{font:600 28px/1.2 Fraunces,Georgia,serif;color:var(--red);margin:10px 0 6px}.hint{display:block;margin:18px auto 0;border-radius:999px;padding:11px 22px}
+.rwl{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.rwl:first-child{border-top:0}.rwl .lt{flex:1;font-size:14px}.lbtn{flex:none;width:36px;height:36px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tjrow{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 10px;font-size:14px;font-weight:700}
+.hdp{display:flex;align-items:center;gap:12px}.hdp h2{margin:0;font:600 22px Fraunces,Georgia,serif;color:#fff}
+.cont .ayah{font-size:calc(clamp(24px,6vw,34px)*var(--tz,1))}.small{font-size:13px;color:var(--mute)}
+ul{padding-left:18px;margin:6px 0}
+:fullscreen{overflow:auto;background:var(--bg)}
+</style></head><body><main>
+<section id="p0">
+ <div class="hd0"><div><h1>As-salamu alaykum</h1><span class="lastp" id="lastp">Ready to practice?</span></div><button class="ghost" id="pal" aria-label="Customize"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></button></div>
+ <div class="card"><div class="lb0">Your practice</div><div class="big" id="sel1">Juz 1 · Moderate</div><div class="small">A different ayah each time</div><button class="pri" id="go0">Start Practice</button><div id="e0"></div><button class="lnk" id="chg">Change selection ›</button></div>
+ <div class="two"><button class="mini" id="mrev"><span class="num" id="nrev">0</span><span class="tt">Review</span><span class="ss">ayahs you struggled with</span></button><button class="mini" id="mfav"><span class="num" id="nfav">0</span><span class="tt">Favorites</span><span class="ss">your saved ayahs</span></button></div>
+ <div class="card"><div class="lb0" style="margin-bottom:6px;display:flex;justify-content:space-between"><span>Recent</span><button class="lnk" id="seeall" style="margin:0;padding:0;text-transform:none;letter-spacing:0">See all ›</button></div><div id="hist" class="small">Nothing practiced yet.</div></div>
+ <div class="card read"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></div><div><b>Read the Quran</b><div class="small">Pick a surah and read</div></div><span class="pill">Coming soon</span></div>
+</section>
+<section id="p1" class="hid">
+ <div class="hdp"><button class="ghost" id="back1" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Change selection</h2></div>
+  <div class="card">
+  <label>Practice by</label>
+  <div class="seg" id="mode"><button data-v="juz" class="on">Juz</button><button data-v="surah">Surah range</button></div>
+  <div id="juzBox"><label for="juz">Juz</label><select id="juz"></select></div>
+  <div id="surBox" class="hid"><div class="row"><div><label for="from">From Surah</label><select id="from"></select></div><div><label for="to">To Surah</label><select id="to"></select></div></div></div>
+  <label>Difficulty</label>
+  <div class="seg" id="diff"><button data-v="easy">Easy</button><button data-v="moderate" class="on">Moderate</button><button data-v="hard">Hard</button><button data-v="mix">Mix</button></div>
+  <div class="rw3" style="margin-top:16px"><div><b>Review mode</b><div class="small">Only ayahs you marked Struggled or Need review</div></div><button class="swt" id="rvsw" role="switch" aria-checked="false" aria-label="Review mode"><i></i></button></div>
+  <div id="e1"></div>
+  <button class="pri" id="gen">Start Practice</button>
+ </div>
+</section>
+
+<section id="p3" class="hid">
+ <div class="hdp"><button class="ghost" id="back3" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Customize</h2></div>
+ <div class="card"><b>Theme</b><div class="lb2" style="margin-top:10px">Regular</div><div class="tgrid" id="thR"></div><div class="lb2">Neon</div><div class="tgrid" id="thN"></div></div>
+ <div class="card"><div class="rw3"><div><b>Tajweed colors</b><div class="small">Color the tajweed rules in the ayah</div></div><button class="swt" id="tjsw" role="switch" aria-checked="true" aria-label="Tajweed colors"><i></i></button></div>
+ <label style="margin-top:16px">Arabic text size</label><div class="seg" id="tsz"><button data-v="s">Small</button><button data-v="m" class="on">Medium</button><button data-v="l">Large</button></div></div>
+</section>
+
+<section id="p4" class="hid">
+ <div class="hdp"><button class="ghost" id="back4" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>My ayahs</h2></div>
+ <div class="seg tabs" id="libtabs" style="margin-top:12px"><button data-v="fav" class="on">Favorites</button><button data-v="rev">Review</button><button data-v="hist">History</button></div>
+ <div class="card" style="margin-top:12px"><div id="liblist"></div></div>
+ <button class="pri" id="libgo">Practice these ayahs</button>
+</section>
+
+<section id="p5" class="hid">
+ <div class="hdp"><button class="ghost" id="back5" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+ <div class="card hero5"><div class="lb0">Surah challenge</div><div class="ttl5" id="ctt"></div><div class="small" id="csub"></div><p style="margin-top:18px">Recite it out loud, from memory.</p>
+  <button class="hint" id="chint">Show first ayah</button><div id="cfirst" class="hid"><div class="ayah" id="car"></div></div></div>
+ <div class="card"><label style="margin-top:0">How did it go?</label><div class="seg" id="ck"><button data-v="Knew it">I knew it</button><button data-v="Struggled">I struggled</button><button data-v="Review">Need review</button></div><button class="pri" id="cnext">Next practice</button></div>
+</section>
+
+<section id="p2" class="hid">
+ <div class="row top2"><button class="ghost" id="back" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+ <div class="tjw hid" id="tjw"><button class="tjb" id="tjb"><span>Tajweed colors</span><span id="tjar">▾</span></button><div class="tjp hid" id="tjp"></div></div>
+ <div class="card">
+  <div id="e2"></div><div id="ld" class="load hid">Loading ayah…</div>
+  <div id="view" class="hid">
+   <div class="vbar"><button class="ghost hid" id="fav">☆ Favorite</button></div>
+   <div class="ref"><b id="rn"></b><div id="rm"></div></div>
+   <div class="ayah" id="ar"></div>
+  </div>
+ </div>
+ <div class="card hid" id="aud">
+  <div class="rcr"><div class="ric"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div><div class="rnm"><small>Reciter</small><b id="rn2"></b></div><div class="ric"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"/></svg></div><select id="rec" aria-label="Change reciter"></select></div>
+  <audio id="au" preload="none"></audio>
+  <div class="skw"><input type="range" id="sk" min="0" max="100" value="0" aria-label="Progress"><div class="tms"><span id="t1">0:00</span><span id="t2">0:00</span></div></div>
+  <div class="ctl"><button id="rp" aria-label="Replay"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button><button id="pp" aria-label="Play"></button></div>
+  <div class="chips"><button class="chip" id="rptb">Repeat 1×</button><button class="chip" id="spdb">Speed 1×</button></div>
+  <div id="ae"></div>
+ </div>
+ <div class="card hid" id="act">
+  <button class="pri" style="margin-top:0" id="rev">Reveal continuation</button>
+  <div id="cont" class="cont hid"></div>
+  <label>Ayahs to show</label>
+  <div class="seg" id="cn"><button data-v="1">1 ayah</button><button data-v="2">2 ayahs</button></div>
+  <label>How did it go?</label>
+  <div class="seg" id="mk"><button data-v="Knew it">I knew it</button><button data-v="Struggled">I struggled</button><button data-v="Review">Need review</button></div>
+  <button class="pri" id="again">Another ayah</button>
+ </div>
+</section>
+<p class="small" style="text-align:center;color:#fff;opacity:.75">Update 0.5</p></main>
+<script>
+const API='https://api.alquran.cloud/v1/',$=s=>document.querySelector(s);
+const REC={'Yasser Al-Dosari':'Yasser_Ad-Dussary_128kbps|Dussary_128kbps','Mishary Alafasy':'Alafasy_128kbps','Abdul Rahman Al-Sudais':'Abdurrahmaan_As-Sudais_192kbps','Abdul Basit (Murattal)':'Abdul_Basit_Murattal_192kbps','Al-Husary':'Husary_128kbps','Maher Al-Muaiqly':'MaherAlMuaiqly128kbps'};
+const S={mode:'juz',diff:'moderate',meta:null,cur:null};
+const NM=["Al-Fatihah", "Al-Baqarah", "Ali 'Imran", "An-Nisa", "Al-Ma'idah", "Al-An'am", "Al-A'raf", "Al-Anfal", "At-Tawbah", "Yunus", "Hud", "Yusuf", "Ar-Ra'd", "Ibrahim", "Al-Hijr", "An-Nahl", "Al-Isra", "Al-Kahf", "Maryam", "Ta-Ha", "Al-Anbya", "Al-Hajj", "Al-Mu'minun", "An-Nur", "Al-Furqan", "Ash-Shu'ara", "An-Naml", "Al-Qasas", "Al-'Ankabut", "Ar-Rum", "Luqman", "As-Sajdah", "Al-Ahzab", "Saba", "Fatir", "Ya-Sin", "As-Saffat", "Sad", "Az-Zumar", "Ghafir", "Fussilat", "Ash-Shuraa", "Az-Zukhruf", "Ad-Dukhan", "Al-Jathiyah", "Al-Ahqaf", "Muhammad", "Al-Fath", "Al-Hujurat", "Qaf", "Adh-Dhariyat", "At-Tur", "An-Najm", "Al-Qamar", "Ar-Rahman", "Al-Waqi'ah", "Al-Hadid", "Al-Mujadila", "Al-Hashr", "Al-Mumtahanah", "As-Saf", "Al-Jumu'ah", "Al-Munafiqun", "At-Taghabun", "At-Talaq", "At-Tahrim", "Al-Mulk", "Al-Qalam", "Al-Haqqah", "Al-Ma'arij", "Nuh", "Al-Jinn", "Al-Muzzammil", "Al-Muddaththir", "Al-Qiyamah", "Al-Insan", "Al-Mursalat", "An-Naba", "An-Nazi'at", "'Abasa", "At-Takwir", "Al-Infitar", "Al-Mutaffifin", "Al-Inshiqaq", "Al-Buruj", "At-Tariq", "Al-A'la", "Al-Ghashiyah", "Al-Fajr", "Al-Balad", "Ash-Shams", "Al-Layl", "Ad-Duha", "Ash-Sharh", "At-Tin", "Al-'Alaq", "Al-Qadr", "Al-Bayyinah", "Az-Zalzalah", "Al-'Adiyat", "Al-Qari'ah", "At-Takathur", "Al-'Asr", "Al-Humazah", "Al-Fil", "Quraysh", "Al-Ma'un", "Al-Kawthar", "Al-Kafirun", "An-Nasr", "Al-Masad", "Al-Ikhlas", "Al-Falaq", "An-Nas"],CT=[7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6],JS=[1, 2, 2, 3, 4, 4, 5, 6, 7, 8, 9, 11, 12, 15, 17, 18, 21, 23, 25, 27, 29, 33, 36, 39, 41, 46, 51, 58, 67, 78];
+S.meta={s:NM.map((name,i)=>({n:i+1,name,c:CT[i]})),j:JS.map(x=>({s:x}))};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function jget(u){for(let t=0;t<3;t++){try{const r=await fetch(API+u);if(!r.ok)throw 0;const j=await r.json();if(j.code===200)return j.data}catch{}await sleep(500*(t+1))}throw new Error('Network request failed')}
+const plain=t=>t.replace(/\[[a-z](?::\d+)?\[([^\]]*)\]/g,'$1');
+const words=t=>plain(t).trim().split(/\s+/).length;
+function toHTML(t){
+ const M='[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF]',IM=new RegExp('^'+M+'$'),K=new RegExp(M,'g'),re=/\[([a-z])(?::\d+)?\[([^\]]*)\]/g,NJ=/[اأإآٱءؤدذرزوة]/,L=/[\u0621-\u064A\u0671]/;
+ // 1) tag every character with its tajweed class
+ const ch=[];let i=0,m;const push=(s,c)=>{for(const x of s)ch.push({x,c})};
+ while(m=re.exec(t)){push(t.slice(i,m.index),'');push(m[2],m[1]);i=re.lastIndex}
+ push(t.slice(i),'');
+ // 2) group into letters (base + all its marks); the whole letter gets one colour
+ const cl=[];
+ for(const o of ch){
+  if(IM.test(o.x)&&cl.length){const k=cl[cl.length-1];k.x+=o.x;if(!k.c)k.c=o.c}
+  else cl.push({x:o.x,c:o.c})}
+ // 2b) madd the tajweed data skipped: natural (2), connected (4-5), necessary (6), separated (2/4/6)
+ const FA='\u064E',DA='\u064F',KA='\u0650',HZ=/[ءأإؤئ]/,HW=/[ءأإ]/;
+ const nextWord=j=>{while(j<cl.length&&cl[j].x[0]===' ')j++;return j<cl.length?cl[j].x[0]:''};
+ for(let j=0;j<cl.length;j++){const k=cl[j],b=k.x[0],mk=k.x.slice(1),p=cl[j-1],nx=cl[j+1];
+  const pm=p&&p.x[0]!==' '?p.x.slice(1):'',end=!nx||nx.x[0]===' ';
+  // a long waw before a silent alef (…وا۟) is natural madd, even if the data marked it silent
+  if(k.c==='s'&&b==='\u0648'&&mk===''&&pm.includes(DA)&&nx&&nx.x[0]==='\u0627'&&nx.x.includes('\u06DF')){k.c='n';continue}
+  if(k.c)continue;
+  const dag=mk.includes('\u0670'),mad=b==='\u0622'||/[\u0653\u06E4]/.test(mk),plain=mk.replace(/[\u0653\u06E4\u0670]/g,'')==='';
+  if(!dag&&!plain)continue;
+  let ok=dag;
+  if(!ok&&pm){
+   if(b==='\u0627'||b==='\u0622')ok=pm.includes(FA)&&!pm.includes('\u064B');
+   else if(b==='\u0648')ok=pm.includes(DA)&&!pm.includes('\u064C');
+   else if(b==='\u064A'||b==='\u0649')ok=(pm.includes(KA)&&!pm.includes('\u064D'))||(b==='\u0649'&&pm.includes(FA)&&!pm.includes('\u064B')&&end)}
+  if(!ok)continue;
+  const nm=nx?nx.x.slice(1):'';
+  if(!end&&HZ.test(nx.x[0]))k.c='o';
+  else if(!end&&/[\u0651\u0652]/.test(nm))k.c='m';
+  else if(end&&HW.test(nextWord(j+1)))k.c='p';
+  else if(!mad)k.c='n'}
+ // 2c) Tafkhim: heavy letters, and the lam of Allah after a fatha or damma
+ for(let j=0;j<cl.length;j++){const k=cl[j];if(k.c)continue;const b=k.x[0],mk=k.x.slice(1);
+  if(/[خصضغطقظ]/.test(b)){k.c='t';continue}
+  if(b==='ل'&&mk.includes('\u0651')&&mk.includes('\u064E')&&cl[j+1]&&cl[j+1].x[0]==='ه'&&cl[j-1]&&cl[j-1].x[0]==='ل'&&cl[j-2]&&cl[j-2].x[0]==='\u0671'){
+   let q=j-3;if(q>=0&&cl[q].x[0]===' ')q--;const c0=cl[q],cm=c0?c0.x.slice(1):'';
+   const light=c0&&(/[\u0650\u064D]/.test(cm)||((c0.x[0]==='ي'||c0.x[0]==='ى')&&cm===''&&cl[q-1]&&/\u0650/.test(cl[q-1].x)));
+   if(!light)k.c='t'}}
+ // 3) merge neighbours that share a colour
+ const seg=[];
+ for(const k of cl){const q=seg[seg.length-1];if(q&&q.c===k.c)q.x+=k.x;else seg.push({c:k.c,x:k.x})}
+ // 4) keep letters joined across colour changes
+ const last=z=>{const b=z.replace(K,'');return b[b.length-1]||''},first=z=>{const b=z.replace(K,'');return b[0]||''};
+ for(let k=1;k<seg.length;k++){const a=seg[k-1],b=seg[k];if(!a.c&&!b.c)continue;const p=last(a.x),f=first(b.x);if(L.test(p)&&L.test(f)&&!NJ.test(p)&&f!=='ء'){a.x+='\u200D';b.x='\u200D'+b.x}}
+ return seg.map(z=>z.c?`<span class="${z.c}">${z.x}</span>`:z.x).join('').replace(/(\s?[\u06D6-\u06DC]+)/g,'<span class="wq">$1</span>')}
+// Load surah (cached): uthmani + tajweed
+async function surah(n){
+ const k='sur'+n;let c=ls.get(k);if(c)return c;
+ const d=await jget(`surah/${n}/editions/quran-uthmani,quran-tajweed`);
+ const [u,t]=d;c=u.ayahs.map((a,i)=>{let tx=a.text,tj=t.ayahs[i].text;
+  if(a.numberInSurah===1&&n!==1&&n!==9){tx=tx.split(' ').slice(4).join(' ');tj=tj.split(' ').slice(4).join(' ')}
+  return{g:a.number,i:a.numberInSurah,j:a.juz,u:tx,t:tj}});
+ if(!ls.set(k,c)){try{Object.keys(localStorage).filter(x=>x.startsWith('sur')&&x!==k).forEach(x=>localStorage.removeItem(x))}catch{}ls.set(k,c)}
+ return c}
+function fillSelects(){const m=S.meta,o=m.s.map(s=>`<option value="${s.n}">${s.n}. ${s.name}</option>`).join('');
+ $('#from').innerHTML=o;$('#to').innerHTML=o;$('#to').value=114;
+ $('#juz').innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">Juz ${i+1}</option>`).join('')}
+function juzSurahs(j){const m=S.meta,a=m.j[j-1].s,b=j<30?m.j[j].s:114;return Array.from({length:b-a+1},(_,i)=>a+i)}
+function validate(){let m='';if(S.review&&!revList().length)m='No ayahs to review yet. Mark an ayah “I struggled” or “Need review” first.';else if(S.mode==='surah'&&+$('#from').value>+$('#to').value)m='“From” surah must come before or equal “To”.';const h=m?`<div class="err">${m}</div>`:'';$('#e1').innerHTML=h;$('#e0').innerHTML=h;return !m}
+async function mapLimit(a,n,f){const o=Array(a.length);let i=0;await Promise.all(Array.from({length:Math.min(n,a.length)},async()=>{while(i<a.length){const k=i++;o[k]=await f(a[k])}}));return o}
+async function buildPool(){
+ if(S.review){const r=revList(),gs=new Set(r.map(x=>x.g)),ns=[...new Set(r.map(x=>x.n))];const all=await mapLimit(ns,4,async n=>[n,await surah(n)]),items=[];
+  all.forEach(([n,ay])=>ay.forEach(a=>{if(gs.has(a.g))items.push({n,ay,a,w:words(a.u)})}));
+  if(!items.length)throw new Error('No ayahs to review yet');S.pool={items,lo:0,hi:1e9,seen:new Set()};return}
+ const jz=+$('#juz').value,f=+$('#from').value,t=+$('#to').value;
+ let list=S.mode==='juz'?juzSurahs(jz):Array.from({length:t-f+1},(_,i)=>f+i);
+ if(S.mode!=='juz'&&list.length>30){list=list.map(n=>[Math.random(),n]).sort((a,b)=>a[0]-b[0]).slice(0,30).map(x=>x[1])}
+ const all=await mapLimit(list,4,async n=>[n,await surah(n)]);
+ const items=[];
+ all.forEach(([n,ay])=>ay.forEach(a=>{if((S.mode==='surah'||a.j===jz))items.push({n,ay,a,w:words(a.u)})}));
+ if(!items.length)throw new Error('No ayah found in this selection');
+ const ws=items.map(x=>x.w).sort((x,y)=>x-y);
+ S.pool={items,lo:ws[ws.length/3|0],hi:ws[ws.length*2/3|0],seen:new Set()}}
+function pickFrom(d){
+ const P=S.pool,b=w=>w<=P.lo?'easy':w<=P.hi?'moderate':'hard';
+ const lv=d==='mix'?['easy','moderate','hard'][Math.random()*3|0]:d;
+ let all=P.items.filter(x=>b(x.w)===lv);if(!all.length)all=P.items;
+ let c=all.filter(x=>!P.seen.has(x.a.g));
+ if(!c.length){all.forEach(x=>P.seen.delete(x.a.g));c=all}
+ const x=c[Math.random()*c.length|0];
+ P.seen.add(x.a.g);return{n:x.n,ay:x.ay,a:x.a,level:lv}}
+const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function art(dk){const g=dk?'#d9a95a':'#d4b06a',m=dk?'#4a2028':'#e2d6c3';let l='';
+ for(let i=0;i<20;i++){const a=i*Math.PI/10,r=i%2?30:44;l+=`<line x1="${(320+12*Math.cos(a)).toFixed(1)}" y1="${(90+12*Math.sin(a)).toFixed(1)}" x2="${(320+r*Math.cos(a)).toFixed(1)}" y2="${(90+r*Math.sin(a)).toFixed(1)}"/>`}
+ const sp=[[60,300],[120,420],[250,360],[340,520],[30,560],[300,240],[80,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2"/>`).join('');
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800"><g stroke="${g}" stroke-width="1.6" stroke-linecap="round" opacity=".8">${l}</g><g fill="${g}" opacity=".6">${sp}</g><g fill="${m}" opacity="${dk?.7:.85}"><path d="M120 800V705C120 650 160 622 185 600C210 622 250 650 250 705V800Z"/><rect x="184" y="575" width="2" height="26"/><path d="M60 800V748C60 724 78 710 92 700C106 710 124 724 124 748V800Z"/><path d="M246 800V748C246 724 264 710 278 700C292 710 310 724 310 748V800Z"/><rect x="30" y="690" width="7" height="110"/><rect x="332" y="690" width="7" height="110"/></g></svg>`}
+function applyArt(){document.documentElement.style.setProperty('--art',`url("data:image/svg+xml,${encodeURIComponent(art(document.documentElement.dataset.t==='dark'))}")`)}
+function clearHash(){try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}}
+function goHome(){$('#au').pause();show('p0');clearHash()}
+function show(id){['p0','p1','p2','p3','p4','p5'].forEach(p=>$('#'+p).classList.toggle('hid',p!==id));if(id==='p0')renderHist();scrollTo(0,0)}
+const chalList=()=>{const jz=+$('#juz').value||1,a=S.mode==='juz'?JS[jz-1]:+$('#from').value,z=S.mode==='juz'?(JS[jz]||115)-1:+$('#to').value;const o=[];for(let n=a;n<=z;n++)if(S.meta.s[n-1].c<=40)o.push(n);return o};
+function resetP2(){['view','aud','act','fav','tjw'].forEach(i=>$('#'+i).classList.add('hid'));$('#e2').innerHTML='';$('#mk').querySelectorAll('button').forEach(x=>x.classList.remove('on'));$('#ld').classList.remove('hid');$('#cont').classList.add('hid');$('#rev').textContent='Reveal continuation'}
+const p2err=e=>$('#e2').innerHTML=`<div class="err">${e.message}. Check your connection and try again.</div><button class="pri" onclick="generate()">Retry</button>`;
+function renderCont(){const c=S.cur,k=+S.cn||1,nx=c.ay.filter(x=>x.i>c.a.i&&x.i<=c.a.i+k);$('#cont').innerHTML=nx.map(x=>`<div class="ayah">${toHTML(x.t)} <span class="end">۝${toAr(x.i)}</span></div>`).join('')}
+function showAyah(p){const s=S.meta.s[p.n-1],a=p.a;S.cur={...p,s};
+ $('#rn').textContent=`${s.name} (${s.n}) — Ayah ${a.i}`;$('#rm').textContent=`Juz ${a.j} · ${S.review?'review':p.level}`;$('#ar').innerHTML=toHTML(a.t)||a.u;renderCont();
+ $('#view').classList.remove('hid');$('#aud').classList.remove('hid');$('#act').classList.remove('hid');
+ favUI(ls.get('fav',[]).includes(a.g));$('#fav').classList.remove('hid');
+ const mv=ls.get('marks',{})[a.g];$('#mk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===mv));
+ renderLeg();setAudio();addHist(s,a)}
+async function generate(){
+ if(!validate())return;
+ if(!S.review&&!S.cpool&&!S.lastChal&&Math.random()<.2){const c=chalList();if(c.length){S.lastChal=1;return startChallenge(c[Math.random()*c.length|0])}}
+ S.lastChal=0;show('p2');location.hash='practice';resetP2();
+ try{if(!S.pool)await buildPool();showAyah(pickFrom(S.diff))}catch(e){p2err(e)}
+ $('#ld').classList.add('hid')}
+async function practiceAyah(n,i){S.pool=null;S.cpool=false;S.lastChal=0;show('p2');location.hash='practice';resetP2();
+ try{const ay=await surah(n),a=ay.find(x=>x.i===i);if(!a)throw new Error('Ayah not found');showAyah({n,ay,a,level:'saved'})}catch(e){p2err(e)}
+ $('#ld').classList.add('hid')}
+function startChallenge(n){const s=S.meta.s[n-1];S.chal={n,s};$('#ctt').textContent='Recite Surah '+s.name;$('#csub').textContent=`${s.c} ayahs · Juz ${JS.filter(x=>x<=n).length}`;
+ $('#cfirst').classList.add('hid');$('#chint').classList.remove('hid');$('#ck').querySelectorAll('button').forEach(x=>x.classList.remove('on'));addHist(s,null,true);show('p5');location.hash='challenge'}
+const libItems=t=>t==='fav'?favList():t==='rev'?revList():ls.get('hist',[]).filter(x=>!x.s);
+function renderLib(){const t=S.libtabs||'fav',mk=ls.get('marks',{}),it=libItems(t);
+ $('#liblist').innerHTML=it.length?it.map(x=>`<div class="rwl"><span class="lt">${x.name} ${x.n}:${x.i}</span><span class="k-${mk[x.g]||''}">${mk[x.g]?lab(mk[x.g]):''}</span><button class="ghost lbtn" data-n="${x.n}" data-i="${x.i}" aria-label="Practice ${x.name} ${x.n}:${x.i}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button></div>`).join(''):`<p class="small">${t==='fav'?'No favorites yet. Tap the star while practicing.':t==='rev'?'Nothing to review yet. Mark an ayah “I struggled” or “Need review”.':'No history yet.'}</p>`;
+ $('#libgo').classList.toggle('hid',!it.length)}
+function openLib(t){S.libtabs=t;$('#libtabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===t));renderLib();show('p4');location.hash='ayahs'}
+function favUI(on){const b=$('#fav');b.innerHTML=`<span class="st">${on?'★':'☆'}</span> Favorite`;b.classList.toggle('fav-on',on)}
+const TJN={n:'Madd natural (2)',p:'Madd permissible (2–6)',m:'Madd necessary (6)',o:'Madd obligatory (4–5)',q:'Qalqalah',f:'Ikhfa',c:'Ikhfa shafawi',w:'Idgham shafawi',a:'Idgham with ghunnah',u:'Idgham without ghunnah',i:'Iqlab',g:'Ghunnah',d:'Idgham mutajanisayn',b:'Idgham mutaqaribayn',h:'Hamzat wasl',l:'Lam shamsiyya',s:'Silent letter',t:'Tafkhim (heavy letters)'};
+const TJD={n:'A natural long vowel, held for 2 counts.',p:'A long vowel that may be held for 2, 4 or 6 counts, for example before a pause or when it meets a hamza in the next word.',m:'A required prolongation of 6 counts, when a madd letter is followed by a sukun or shadda in the same word.',o:'A mandatory prolongation of 4 to 5 counts, when a madd letter is followed by a hamza in the same word.',q:'A slight echo or bounce on the letters ق ط ب ج د when they carry a sukun.',f:'Hiding: noon sakinah or tanween is pronounced with a nasal sound, between clear and merged, before 15 letters.',c:'Hiding of meem sakinah with a nasal sound when it is followed by ب.',w:'Merging of meem sakinah into a following meem, with a nasal sound held for 2 counts.',a:'Noon sakinah or tanween merges into ي ن م or و, with a nasal sound.',u:'Noon sakinah or tanween merges completely into ل or ر, with no nasal sound.',i:'Noon sakinah or tanween turns into a meem sound, with a nasal sound, before ب.',g:'A nasal sound held for 2 counts on a noon or meem with shadda.',d:'Merging of two letters that share the same point of articulation but differ in characteristics.',b:'Merging of two letters whose points of articulation are close or whose characteristics are similar.',h:'The connecting alif: pronounced when you start with it, silent when joined to the word before it.',l:'The lam of ال is not pronounced, and the letter after it is doubled.',s:'A letter that is written but not pronounced.',t:'Heavy, full-mouthed letters: خ ص ض غ ط ق ظ, and the lam in Allah after a fatha or damma.'};
+function renderLeg(){const seen=[];document.querySelectorAll('#ar span[class]:not(.wq)').forEach(e=>{const c=e.className;if(TJN[c]&&!seen.includes(c))seen.push(c)});
+ $('#tjp').innerHTML=`<div class="tjrow"><span>Show colors</span><button class="swt" id="tjsw2" role="switch" aria-checked="${ls.get('tj',true)}" aria-label="Show tajweed colors"><i></i></button></div><div class="tjg">${seen.map(c=>`<button class="tjr ${c}" data-c="${c}">${TJN[c]}</button>`).join('')}</div><div class="tjd hid" id="tjdef"></div>`;
+ $('#tjp').classList.add('hid');$('#tjar').textContent='▾';$('#tjw').classList.toggle('hid',!seen.length)}
+const pad=n=>String(n).padStart(3,'0');
+const IPL='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',IPA='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+function ppUI(p){const b=$('#pp');b.innerHTML=p?IPA:IPL;b.setAttribute('aria-label',p?'Pause':'Play')}
+function recName(){$('#rn2').textContent=$('#rec').selectedOptions[0].textContent}
+function setAudio(){$('#au').defaultPlaybackRate=S.spd||1;$('#ae').innerHTML='';S.try=0;playSrc();ppUI(0);$('#sk').value=0;$('#t1').textContent=$('#t2').textContent='0:00'}
+function playSrc(){const au=$('#au'),c=S.cur,f=$('#rec').value.split('|')[S.try];au.src=`https://everyayah.com/data/${f}/${pad(c.n)}${pad(c.a.i)}.mp3`;au.load()}
+const fmt=t=>isFinite(t)?(t/60|0)+':'+String(t%60|0).padStart(2,'0'):'0:00';
+function gToRef(g){let c=0;for(const s of S.meta.s){if(g<=c+s.c)return{n:s.n,name:s.name,i:g-c,g};c+=s.c}return null}
+const isNum=k=>/^\d+$/.test(k),lab=v=>v==='Review'?'Need review':v;
+const favList=()=>ls.get('fav',[]).map(gToRef).filter(Boolean),revList=()=>Object.entries(ls.get('marks',{})).filter(([k,v])=>isNum(k)&&(v==='Struggled'||v==='Review')).map(([k])=>gToRef(+k)).filter(Boolean);
+function addHist(s,a,whole){let h=ls.get('hist',[]);const e=whole?{n:s.n,name:s.name,i:0,g:'S'+s.n,s:1}:{n:s.n,name:s.name,i:a.i,g:a.g};h=h.filter(x=>x.g!==e.g);h.unshift(e);h=h.slice(0,30);ls.set('hist',h);renderHist()}
+function renderHist(){const h=ls.get('hist',[]),mk=ls.get('marks',{}),f=ls.get('fav',[]);
+ const lab=v=>v==='Review'?'Need review':v,cap=x=>x[0].toUpperCase()+x.slice(1);
+ $('#hist').innerHTML=h.length?h.slice(0,3).map(x=>`<div class="rw"><span>${x.s?x.name+' · whole surah':x.name+' '+x.n+':'+x.i} ${f.includes(x.g)?'★':''}</span><span class="k-${mk[x.g]||''}">${mk[x.g]?lab(mk[x.g]):''}</span></div>`).join(''):'Nothing practiced yet.';
+ $('#lastp').textContent=h.length?`Last practiced: ${h[0].s?h[0].name:h[0].name+' '+h[0].n+':'+h[0].i}`:'Ready to practice?';
+ $('#nrev').textContent=revList().length;$('#nfav').textContent=f.length;
+ const fr=+$('#from').value||1,to=+$('#to').value||114;
+ $('#sel1').textContent=S.review?`Review mode · ${revList().length} ayah${revList().length===1?'':'s'}`:(S.mode==='juz'?`Juz ${$('#juz').value||1}`:fr===to?NM[fr-1]:`${NM[fr-1]} – ${NM[to-1]}`)+' · '+cap(S.diff)}
+const TH=[["mint", "Mint", "R", "linear-gradient(180deg,#167a74 0%,#0f5a5c 52%,#06202a 100%)", "#33d7be", "#0c2f35"], ["midnight", "Midnight", "R", "linear-gradient(180deg,#0c222b,#06141a)", "#6fe0ea", "#12313b"], ["violet", "Soft violet", "R", "linear-gradient(180deg,#4a3d96,#2a2060)", "#b9a7ff", "#241c44"], ["rose", "Rose", "R", "linear-gradient(180deg,#9a3f6e,#5e2144)", "#ff9ac6", "#3a1a2e"], ["lightteal", "Light teal", "R", "linear-gradient(180deg,#2a8da1,#17697b)", "#0a6b7a", "#ffffff"], ["nviolet", "Neon violet", "N", "linear-gradient(180deg,#9266e0 0%,#40268a 55%,#0a0620 100%)", "#c9a3ff", "#1a0f3a"], ["ncyan", "Neon cyan", "N", "linear-gradient(180deg,#1aa9c4 0%,#0a5f80 55%,#03101f 100%)", "#2ff0ff", "#06222f"], ["npink", "Neon pink", "N", "linear-gradient(180deg,#d9468f 0%,#7a1c5e 55%,#14061a 100%)", "#ff7ac8", "#2a0d26"], ["nblue", "Neon blue", "N", "linear-gradient(180deg,#3f72d9 0%,#183489 55%,#040a1e 100%)", "#6aa8ff", "#0b1a4a"], ["ncoral", "Neon coral", "N", "linear-gradient(180deg,#e0644a 0%,#8a2a2e 55%,#16060a 100%)", "#ff9a7a", "#2a0f12"]];
+function applyTheme(n){const t=TH.find(x=>x[0]===n)||TH[0],r=document.documentElement;r.dataset.th=t[0];r.dataset.t=t[0]==='lightteal'?'light':'dark';ls.set('theme',t[0]);document.querySelectorAll('.th').forEach(b=>{const on=b.dataset.th===t[0];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function applyPrefs(){const r=document.documentElement,tj=ls.get('tj',true),z=ls.get('tsz','m');r.dataset.tj=tj?'on':'off';r.style.setProperty('--tz',{s:.88,m:1,l:1.15}[z]||1);$('#tjsw').setAttribute('aria-checked',tj);{const t2=$('#tjsw2');if(t2)t2.setAttribute('aria-checked',tj)}$('#tsz').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===z))}
+function buildThemes(){const mk=g=>TH.filter(t=>t[2]===g).map(t=>`<button class="th" data-th="${t[0]}" aria-pressed="false"><span class="sp" style="background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,255,255,.30),rgba(255,255,255,0) 70%),${t[3]}"><span class="cd" style="background:${t[5]}"></span><span class="dt" style="background:${t[4]}"></span></span><span class="nm">${t[1]}</span>${t[0]==='mint'?'<em>Default</em>':''}</button>`).join('');$('#thR').innerHTML=mk('R');$('#thN').innerHTML=mk('N');document.querySelectorAll('.th').forEach(b=>b.onclick=()=>applyTheme(b.dataset.th))}
+const press=(b,f)=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return f();if(b.classList.contains('pressing'))return;b.classList.add('pressing');setTimeout(()=>{b.classList.remove('pressing');f()},320)};
+function init(){
+ $('#rec').innerHTML=Object.entries(REC).map(([k,v])=>`<option value="${v}">${k}</option>`).join('');
+ buildThemes();applyTheme(ls.get('theme','mint'));applyPrefs();renderHist();$('#e2').parentElement.classList.add('page');
+ document.querySelectorAll('.seg').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(g.id==='ck'){const m=ls.get('marks',{});m['S'+S.chal.n]=b.dataset.v;ls.set('marks',m);renderHist();g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}if(g.id==='mk'){const m=ls.get('marks',{});m[S.cur.a.g]=b.dataset.v;ls.set('marks',m);renderHist();g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+  g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));S[g.id]=b.dataset.v;
+  if(g.id==='mode'){$('#juzBox').classList.toggle('hid',S.mode!=='juz');$('#surBox').classList.toggle('hid',S.mode!=='surah')}validate()});
+ $('#from').onchange=()=>{if(+$('#from').value>+$('#to').value)$('#to').value=$('#from').value;validate()};$('#to').onchange=()=>{if(+$('#to').value<+$('#from').value)$('#from').value=$('#to').value;validate()};
+ const startP=b=>b.onclick=()=>press(b,()=>{S.pool=null;S.cpool=false;generate()});startP($('#gen'));startP($('#go0'));
+ $('#chg').onclick=()=>press($('#chg'),()=>{show('p1');location.hash='select'});$('#back1').onclick=$('#back3').onclick=goHome;
+ $('#pal').onclick=()=>{show('p3');location.hash='custom'};
+ $('#tjsw').onclick=()=>{ls.set('tj',$('#tjsw').getAttribute('aria-checked')!=='true');applyPrefs()};
+ $('#tsz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ls.set('tsz',b.dataset.v);applyPrefs()});$('#again').onclick=generate;$('#back').onclick=goHome;
+ $('#tjb').onclick=()=>{const h=$('#tjp').classList.toggle('hid');$('#tjar').textContent=h?'▾':'▴'};
+ $('#tjp').onclick=e=>{if(e.target.closest('#tjsw2')){ls.set('tj',!ls.get('tj',true));applyPrefs();return}const b=e.target.closest('.tjr');if(!b)return;const c=b.dataset.c,d=$('#tjdef'),same=b.classList.contains('sel');$('#tjp').querySelectorAll('.tjr').forEach(x=>x.classList.remove('sel'));if(same){d.classList.add('hid');return}b.classList.add('sel');d.innerHTML=`<b>${TJN[c]}</b><br>${TJD[c]}`;d.classList.remove('hid')};
+ let sx=null,sy=0;
+ addEventListener('touchstart',e=>{const t=e.touches[0];sx=(t.clientX<=30&&$('#p0').classList.contains('hid'))?t.clientX:null;sy=t.clientY},{passive:true});
+ addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0];if(t.clientX-sx>70&&Math.abs(t.clientY-sy)<60)goHome();sx=null},{passive:true});
+ addEventListener('hashchange',()=>{if(location.hash==='#practice'){if(S.cur&&$('#p2').classList.contains('hid'))show('p2')}else if(location.hash==='#select'){if($('#p1').classList.contains('hid'))show('p1')}else if(location.hash==='#custom'){if($('#p3').classList.contains('hid'))show('p3')}else if(location.hash==='#ayahs'){if($('#p4').classList.contains('hid'))show('p4')}else if(location.hash==='#challenge'){if(S.chal&&$('#p5').classList.contains('hid'))show('p5')}else goHome()});
+ clearHash();
+ $('#rev').onclick=()=>{const c=$('#cont'),h=c.classList.toggle('hid');$('#rev').textContent=h?'Reveal continuation':'Hide continuation';if(!h&&!c.innerHTML.trim())c.innerHTML='<p class="small">This is the last ayah of the surah.</p>'};
+ $('#fav').onclick=()=>{let f=ls.get('fav',[]),g=S.cur.a.g;f=f.includes(g)?f.filter(x=>x!==g):[...f,g];ls.set('fav',f);favUI(f.includes(g));renderHist()};
+ const au=$('#au');
+ $('#rec').onchange=()=>{recName();S.cur&&setAudio();ls.set('rec',$('#rec').value)};$('#rec').value=ls.get('rec',$('#rec').options[0].value);recName();ppUI(0);
+ $('#pp').onclick=()=>au.paused?(S.rleft=(S.rpt||1)-1,au.playbackRate=S.spd||1,au.play().catch(()=>{})):au.pause();
+ $('#rp').onclick=()=>{au.currentTime=0;S.rleft=(S.rpt||1)-1;au.playbackRate=S.spd||1;au.play().catch(()=>{})};
+ au.onplay=()=>ppUI(1);au.onpause=()=>ppUI(0);au.onended=()=>{if(S.rleft>0){S.rleft--;au.currentTime=0;au.playbackRate=S.spd||1;au.play().catch(()=>{})}else ppUI(0)};
+ au.onwaiting=()=>$('#ae').innerHTML='<span class="small">Loading audio…</span>';au.oncanplay=()=>$('#ae').innerHTML='';
+ au.onerror=()=>{if(S.try<$('#rec').value.split('|').length-1){S.try++;return playSrc()}$('#ae').innerHTML='<div class="err">This recording could not be loaded. Try another reciter.</div>'};
+ au.ontimeupdate=()=>{$('#t1').textContent=fmt(au.currentTime);$('#t2').textContent=fmt(au.duration);$('#sk').value=au.duration?au.currentTime/au.duration*100:0};
+ $('#sk').oninput=e=>{if(au.duration)au.currentTime=e.target.value/100*au.duration};
+ fillSelects();
+ initF();
+}
+function initF(){
+ S.review=ls.get('rv',false);S.rpt=ls.get('rpt',1);S.spd=ls.get('spd',1);S.cn=ls.get('cn','1');
+ const chips=()=>{$('#rptb').textContent=`Repeat ${S.rpt}×`;$('#spdb').textContent=`Speed ${S.spd}×`;$('#au').defaultPlaybackRate=$('#au').playbackRate=S.spd},rv=()=>{$('#rvsw').setAttribute('aria-checked',S.review);renderHist()};
+ chips();rv();$('#cn').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.cn));
+ $('#rvsw').onclick=()=>{S.review=!S.review;ls.set('rv',S.review);S.pool=null;rv()};
+ $('#rptb').onclick=()=>{const v=[1,3,5,10];S.rpt=v[(v.indexOf(S.rpt)+1)%4];ls.set('rpt',S.rpt);chips()};
+ $('#spdb').onclick=()=>{const v=[.75,1,1.25];S.spd=v[(v.indexOf(S.spd)+1)%3];ls.set('spd',S.spd);chips()};
+ $('#cn').addEventListener('click',()=>{ls.set('cn',S.cn);if(S.cur)renderCont()});
+ $('#mrev').onclick=()=>openLib('rev');$('#mfav').onclick=()=>openLib('fav');$('#seeall').onclick=()=>openLib('hist');
+ $('#back4').onclick=$('#back5').onclick=goHome;
+ $('#libtabs').addEventListener('click',()=>renderLib());
+ $('#liblist').onclick=e=>{const b=e.target.closest('.lbtn');if(b)practiceAyah(+b.dataset.n,+b.dataset.i)};
+ $('#libgo').onclick=async()=>{const it=libItems(S.libtabs||'fav');if(!it.length)return;try{const ns=[...new Set(it.map(x=>x.n))],all=await mapLimit(ns,4,async n=>[n,await surah(n)]),m=Object.fromEntries(all),items=[];
+  it.forEach(x=>{const ay=m[x.n],a=ay.find(y=>y.i===x.i);if(a)items.push({n:x.n,ay,a,w:words(a.u)})});S.pool={items,lo:0,hi:1e9,seen:new Set()};S.cpool=true;generate()}catch(e){$('#liblist').insertAdjacentHTML('afterbegin',`<div class="err">${e.message}</div>`)}};
+ $('#chint').onclick=async()=>{try{const ay=await surah(S.chal.n);$('#car').innerHTML=toHTML(ay[0].t)||ay[0].u;$('#cfirst').classList.remove('hid');$('#chint').classList.add('hid')}catch(e){$('#chint').textContent='Could not load. Tap to retry'}};
+ $('#cnext').onclick=generate;
+}
+init();
+</script></body></html>
